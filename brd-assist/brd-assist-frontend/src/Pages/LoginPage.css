@@ -1,0 +1,134 @@
+/* src/LoginPage.css - Modified for Driscoll's theme */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Soft, natural background inspired by fields or sky */
+    background-color: #f0f8f0; /* Very light green/off-white */
+    font-family: 'Arial', sans-serif; /* Or a clean, readable sans-serif font */
+    color: #333; /* Dark gray for good readability */
+    position: relative; /* For potential background images */
+    overflow: hidden; /* Hide overflow from background elements */
+}
+
+/* Optional: Add a subtle background image for texture/brand feel */
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Use a very subtle, high-resolution image of berries or natural textures */
+    /* Example: url('path/to/subtle-berries-background.jpg') */
+    background-image: url('https://driscolls.imgix.net/-/media/images/pages/about/careers/careers-hero-strawberryfield-item-v-1494262265.ashx?w=1946&h=1073&fit=crop&crop=top&q=60&auto=format,compress&cs=srgb&ixlib=imgixjs-3.4.2'); /* Example from Driscoll's site */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3; /* Keep it very subtle */
+    z-index: 0;
+}
+
+/* ...existing code... */
+
+.dev-mode-button {
+    background-color: #f7c948;
+    color: #222;
+    border: none;
+    border-radius: 4px;
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.dev-mode-button:hover,
+.dev-mode-button:focus {
+    background-color: #ffd166;
+    color: #111;
+    outline: none;
+}
+
+.login-form {
+    background-color: #ffffff; /* Crisp white for the form */
+    padding: 40px;
+    border-radius: 12px; /* Slightly more rounded for a softer look */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); /* More pronounced, softer shadow */
+    width: 100%;
+    max-width: 450px; /* Slightly wider form */
+    text-align: center;
+    z-index: 1; /* Ensure form is above background */
+    position: relative; /* For any internal positioning */
+}
+
+.login-form h2 {
+    margin-bottom: 30px;
+    color: #2e7d32; /* A fresh green, similar to Driscoll's logo text */
+    font-size: 32px; /* Slightly larger heading */
+    font-weight: bold;
+}
+
+/* Add Driscoll's logo above the title */
+.login-form .driscolls-logo {
+    max-width: 180px; /* Adjust size as needed */
+    margin-bottom: 25px;
+    display: block; /* Ensures it takes its own line */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.input-group {
+    margin-bottom: 25px; /* More spacing */
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 10px; /* More spacing */
+    color: #4a4a4a; /* Slightly darker gray */
+    font-weight: 600; /* Slightly bolder */
+    font-size: 15px;
+}
+
+.input-group input {
+    width: calc(100% - 24px); /* Adjust for padding and border */
+    padding: 14px 12px; /* More padding */
+    border: 1px solid #c8e6c9; /* Light green border */
+    border-radius: 8px; /* Softer corners */
+    font-size: 17px; /* Slightly larger text */
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #66bb6a; /* Brighter green on focus */
+    box-shadow: 0 0 0 4px rgba(102, 187, 106, 0.3); /* Soft green shadow */
+}
+
+.sign-in-button {
+    background-color: #2e7d32; /* Main Driscoll's green */
+    color: white;
+    padding: 16px 30px; /* Larger button */
+    border: none;
+    border-radius: 8px; /* Softer corners */
+    font-size: 19px; /* Larger font */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    margin-top: 30px; /* More space above button */
+    letter-spacing: 0.5px; /* Slightly spaced letters */
+}
+
+.sign-in-button:hover {
+    background-color: #1b5e20; /* Darker green on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+.sign-in-button:active {
+    transform: translateY(0);
+}

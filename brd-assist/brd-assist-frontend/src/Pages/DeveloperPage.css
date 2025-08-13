@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+.developer-container {
+    width: 100vw;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #181c20 0%, #23272f 100%);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 2.5rem 5vw 2rem 5vw;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: #f3f6fa;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.developer-container h1 {
+    color: #4f8cff; /* AuxoAI blue */
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+    font-size: 2.1rem;
+}
+
+.developer-container h2 {
+    color: #f3f6fa;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.developer-container p {
+    color: #bfc9d8;
+    margin-bottom: 1.5rem;
+    font-size: 1.08rem;
+}
+
+.prompts-scroll-container {
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-bottom: 2rem;
+}
+
+.prompt-card {
+    background: #23272f;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(79,140,255,0.07);
+    padding: 1.2rem 1rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.prompt-key {
+    color: #4f8cff;
+    font-weight: 600;
+    font-size: 1.08rem;
+    margin-bottom: 0.2rem;
+}
+
+.prompt-input {
+    flex: 1;
+    width: 100%;
+    min-width: 320px;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid #4f8cff;
+    border-radius: 6px;
+    font-size: 1.08rem;
+    background: #181c20;
+    color: #f3f6fa;
+    transition: border 0.2s, background 0.2s;
+    box-shadow: 0 1px 2px rgba(79,140,255,0.05);
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    height: auto;
+}
+
+.prompt-input:focus {
+    border: 2px solid #00e6ff;
+    background: #23272f;
+    outline: none;
+}
+
+.developer-container button {
+    background: linear-gradient(90deg, #4f8cff 0%, #00e6ff 100%);
+    color: #181c20;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 2.5rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    box-shadow: 0 2px 12px rgba(79,140,255,0.12);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.developer-container button:disabled {
+    background: #23272f;
+    color: #bfc9d8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.developer-container div[style*="color: red"] {
+    color: #ff3b3b !important;
+    font-weight: 600;
+}
+
+.developer-container div[style*="color: green"] {
+    color: #00e6ff !important;
+    font-weight: 600;
+}
+.driscolls-logo-topright {
+    position: absolute;
+    top: 24px;
+    right: 40px;
+    height: 48px;
+    z-index: 10;
+    background: transparent;
+}
+
+.return-main-btn {
+    position: absolute;
+    top: 32px;
+    right: 180px;
+    background: linear-gradient(90deg, #4f8cff 0%, #00e6ff 100%);
+    color: #181c20;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(79,140,255,0.10);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.return-main-btn:hover {
+    background: linear-gradient(90deg, #00e6ff 0%, #4f8cff 100%);
+}

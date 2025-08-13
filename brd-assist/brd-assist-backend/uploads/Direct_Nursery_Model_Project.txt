@@ -1,0 +1,109 @@
+Project Manager: Good morning/afternoon, everyone. Welcome to the Direct Nursery Model Project Kickoff Meeting. Thank you all for being here. The primary objective today is to ensure we all have a shared understanding of this project's purpose, scope, and goals as outlined in the Business Requirement Document, which has gone through several revisions and is now at v1.5, signed off by the business.
+
+Business Lead: To kick things off, let's revisit the core business challenge. Our main objective, stemming from the acquisition of Berry Gardens Limited, is to develop a Direct Nursery Model. This involves three key initiatives: migrating Driscoll's plant propagation to the UK, enabling UK Growers with nursery businesses to become approved Nurseries, and facilitating direct Nursery ordering for Growers to strengthen our planning process.
+
+IS Lead: From an IT perspective, Driscoll’s clearly needs new tooling to support both the Direct Nursery Ordering and the overall Planning processes. This is where our new DNM Platform comes in.
+
+Business Lead: Exactly. The Plant Supply department's role is critical here; we need to ensure all plants are delivered to Growers in line with the Annual Plant Demand Plan. To achieve this, we've identified several crucial process checkpoints we need visibility into.
+
+BSA: Yes, those checkpoints are:
+
+Grower Commitment Check: Are Growers ordering everything they need per the Annual Plant Demand Plan and Nursery Capacity?
+
+Maximum Nursery Capacity Check: Do those orders actually fit within the Nurseries' maximum capacity?
+
+Mother Material Availability Check: Is the Mother Material available based on our calculated demand, factoring in multiplication and success rates?
+
+Nursery Capacity Parameter Check: Do the Nurseries' Mother Material orders align with what's calculated based on Grower orders and Nursery-specific rates?
+
+Mother Material Order Check: Do the Nurseries' Mother Material orders align with the overall Mother Material Demand Plan?
+
+And finally, the Final Annual Plant Demand Plan Fulfillment Check: Is the latest plant estimate and planting week estimate consistent with our Annual Plant Demand Plan?
+
+Business Lead: We've also mapped out the key process flows. This includes aligning Fruit Demand and Supply from March to May, Plant Demand and Supply from May to July, the actual Plant Ordering to Nurseries from September to December, and then ongoing Plant Production and Supply Fluctuation management.
+
+Project Manager: And it’s important to clarify the IT capabilities supporting these.
+
+BSA: Right. Certain process steps, like Nursery Nomination, tracking Grower Commitment, and OTIF updates, are specifically in scope for this DNM project and will be supported by our new IT capabilities. Other steps, however, are covered by the existing Anaplan/UK integration project, which is prioritized for 2024.
+
+Business Lead: Moving to our business goals – why are we doing this? Our high-priority goals are clear:
+
+BR-001: Increase connection between Nurseries and Growers.
+
+BR-002: Simplify the ordering process, creating a direct line.
+
+BR-003: Increase Grower decision-making and ownership.
+
+BR-004: Reduce OPEX costs.
+
+BR-005: Ensure plants are ordered and delivered per the Annual Plant Demand plan.
+
+BR-006: Reduce the risk of losing traceability on plant movement.
+
+BR-007: Reduce the risk of losing discipline in ordering and managing shortage/surplus.
+
+Project Manager: Excellent. Now, let's confirm the project scope.
+
+BSA: In scope, we have Driscoll’s Strawberry, Raspberry, Blackberry, and Blueberry varieties, our entire Driscoll’s Nursery Network, including approved UK Nurseries, and all approved UK Growers. We're also focusing on the specific process steps we just mentioned: 2.1, 2.5, 3.4, 3.5, 3.8, 3.9, 4.4, 4.5, and 4.6. And, of course, the final Driscoll’s Mother material for commercial plant propagation.
+
+Business Lead: What's explicitly out of scope is the Mother Material production cycles leading up to that final Mother Material for commercial propagation.
+
+Project Manager: And how will we measure success?
+
+Business Lead: Our success criteria are straightforward: all plants must be ordered within Nursery Capacity Plan constraints, and in line with the Annual Plant Demand plan. We aim for minimized plant write-offs, and data entry and extraction must be fully automated.
+
+IS Lead: Let's briefly touch on the functional requirements.
+
+BSA: Functionally, the system must integrate with OKTA for user authentication and allow for setting up authorization profiles based on roles. We need configurable data entry screens for datasets like Preferred Nursery, Annual Plant Demand, Plant ordering, Nursery capacity, and Mother Material Conversion. Dashboards for real-time visualization are also a must-have.
+
+IS Lead: Integration is a big piece. The system needs to integrate with the Global Masterdata Repository for daily updates of Grower, Nursery, and SKU masterdata. It also needs to integrate with the Global DataLake twice daily for various datasets, with a manual activation option. Dax integration with the Global DataLake for Mother Material inventory and Sales order data is also required, again with a manual trigger option.
+
+BSA: For data entry, calculation, and validation, we'd like the ability to export data templates for the Annual Plant Demand Plan and Accepted orders, though that's a nice-to-have. Exporting data to Excel is a must-have. Crucially, the system needs to calculate the Mother Material Demand Plan based on weighted average multiplication and success rates, and also calculate Mother Material by Nursery based on specific Nursery rates. Finally, calculating the Latest Plant Estimate and Delivery week is essential.
+
+Business Lead: And for reporting, all these insights will be surfaced through Tableau.
+
+BSA: Yes, we've identified several key reports: Grower Commitment Check, Maximum Nursery Capacity Check, Mother Material Availability Check, Nursery Capacity Parameter Check, Mother Material Order Check, and the Final Annual Plant Demand Plan Fulfillment Check. There's also a nice-to-have for the Annual Mother Material Demand Plan by Nursery weighted Average report. All these reports will use Tableau, provide near-realtime data, be accessible to the Plant Supply department, and have various filtering options.
+
+Project Manager: Moving to non-functional requirements.
+
+IS Lead: On the non-functional side, the system needs to be usable across multiple operating systems like Windows and Apple. For manageability, any new APIs must be added to New Relic or Application Logs Dashboard for active monitoring, and specific integration runs will require monitoring. Recoverability should align with standard SaaS best practices. Security is paramount: integration with Okta for authentication and adherence to all Driscoll’s IT security policies are mandatory.
+
+BSA: Regarding capacity, we're looking at handling approximately 400 Grower orders initially, with scalability to about 10,000 yearly. Availability needs to be 24/7 for the entire DEMEA business unit. Data integrity is critical, with masterdata updates flowing automatically from the Global Masterdata Repository.
+
+IS Lead: Interoperability points to FR-1.006 and FR-1.007 for exposed fields and tables. Reliability means masterdata updates need to be imported correctly for the right Grower, Nursery, or SKU. Maintainability-wise, all configurations within the new system will be managed by the IS organization, including the interchange of information between GMR, Dax, and the new system. And, of course, regulatory compliance means the system and shared data must be GDPR compliant.
+
+Project Manager: Let's quickly review the personas and their in-scope responsibilities.
+
+Business Lead:
+
+Grower: Will be ordering plants and following up on plant production.
+
+Nursery: Responsible for intake and acceptance of plant orders, communicating accepted orders to Driscoll’s Plant Supply, ordering Mother material, communicating production deviations, and dispatching plants.
+
+Driscoll’s Plant Supply: Will dispatch Mother material, review Mother material quality, and facilitate Nurseries in shortage/surplus management.
+
+BGG: Will review plant ordering commitment, freeze the ordering process, and close the GAP with growers on delayed orders.
+
+Project Manager: The system context diagrams show a clear shift.
+
+IS Lead: Yes, the current state is quite simple: Okta to Dax to Excel. The future state is more robust, introducing the DNM Platform as a central hub, integrating with Dax, Global Masterdata Repository, Global Datalake, and Tableau. Okta will connect directly to the DNM Platform for user access. We'll also be handling imports/exports of Annual Plant Demand Plans and Accepted Plant orders via the DNM Platform. It's important to note that the Aurora project will eventually replace Dax with Oracle.
+
+Business Lead: And the process flow is being significantly simplified.
+
+BSA: Absolutely. The "As Is" flow is complex with BGL Demand, Nursery Service, and Nursery Planning. The "To Be" process empowers Growers to directly manage orders with Nurseries. Nurseries will then inform Driscoll’s of accepted orders, and Growers will manage quality claims, shortages, and delays directly with their selected Nurseries. Plant orders must align with the agreed plan between BGG and Driscoll’s. This transition means more control for Growers and 3rd party Nurseries, fewer ordering steps, and our Nursery service team stepping out of the direct ordering relationship. Nursery Planning will still be involved in managing surplus or shortages.
+
+Project Manager: Finally, let's acknowledge the risks and assumptions.
+
+Business Lead: The Direct Nursery Model is new for Driscoll’s, so introducing this new role to Growers and Nurseries will require significant change management and time for adoption.
+
+BSA: And our assumptions include that the "To Be" process will be evaluated after two years for enhancements, and future expansion of DNM to new areas might lead to new system requirements.
+
+Project Manager: Are there any questions on the cross-track impacts?
+
+Finance Representative: Just to reiterate from Finance's side, Driscoll’s will not be involved in margin capture during the Grower-to-Nursery ordering process, so produced plants won't be on Driscoll’s balance sheet from an IP perspective.
+
+Master Data Specialist: And from Masterdata, the system will need UK Grower and UK Nursery masterdata, which our team will enter into Dax ERP to feed into the Global Masterdata Repository for use by the system and Tableau.
+
+Aurora Project Lead: And for the Aurora project, the Direct Nursery Model is a stated requirement, but it’s currently identified as a GAP awaiting further analysis.
+
+Project Manager: Thank you all. This provides a solid foundation. Our next steps will involve scheduling deep-dive sessions for specific functional areas like integration and data modeling. We'll also finalize our communication plan.
